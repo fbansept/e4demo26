@@ -6,8 +6,12 @@ import edu.fbansept.e4demo26.models.HistoryLine;
 import edu.fbansept.e4demo26.models.WebSite;
 import edu.fbansept.e4demo26.services.api.GoogleApiResponse;
 import edu.fbansept.e4demo26.services.api.GoogleSearchService;
+import edu.fbansept.e4demo26.services.api.ServerApiException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,7 +28,7 @@ public class ScrapController {
     final protected GoogleSearchService googleSearchService;
 
     @PostMapping
-    public List<WebSite> create(@RequestBody HistoryLine historyLine) {
+    public ResponseEntity<List<WebSite>> create(@RequestBody HistoryLine historyLine) {
 
         List<GoogleApiResponse.Item> list = googleSearchService.search(historyLine.getSearch());
 
@@ -45,7 +49,7 @@ public class ScrapController {
 
         webSiteDao.saveAll(webSiteList);
 
-        return webSiteList;
+        return new ResponseEntity<>(webSiteList, HttpStatus.CREATED);
 
     }
 
