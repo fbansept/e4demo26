@@ -6,21 +6,25 @@ import edu.fbansept.e4demo26.dao.HistoryLineDao;
 import edu.fbansept.e4demo26.models.AppUser;
 import edu.fbansept.e4demo26.models.HistoryLine;
 import edu.fbansept.e4demo26.views.AppUserView;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("api/history")
+@RequiredArgsConstructor
+@CrossOrigin
 public class HistoryLineController {
 
-    @Autowired
-    protected HistoryLineDao historyLineDao;
+    final protected HistoryLineDao historyLineDao;
+
+    @GetMapping("/list")
+    public List<HistoryLine> list() {
+        return historyLineDao.findAll();
+    }
 
     @GetMapping("/{id}")
     public HistoryLine get(@PathVariable int id) {
