@@ -25,15 +25,13 @@ public class GoogleApiResponse {
         @Getter
         @Setter
         public static class PageMap {
-            private CseThumbnail[] cse_thumbnail;
+            private CseImage[] cse_image;
 
             @JsonIgnoreProperties(ignoreUnknown = true)
             @Getter
             @Setter
-            public static class CseThumbnail {
+            public static class CseImage {
                 private String src;
-                private String width;
-                private String height;
             }
 
         }

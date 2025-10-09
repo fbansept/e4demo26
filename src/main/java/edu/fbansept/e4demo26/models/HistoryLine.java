@@ -30,6 +30,4 @@ public class HistoryLine {
 
     protected Instant date = Instant.now();
 
-    protected int webSiteCount;
-
 }
