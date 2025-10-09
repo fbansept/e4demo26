@@ -2,10 +2,7 @@ package edu.fbansept.e4demo26.models;
 
 import com.fasterxml.jackson.annotation.JsonView;
 import edu.fbansept.e4demo26.views.AppUserView;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,6 +11,8 @@ import lombok.Setter;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -29,5 +28,8 @@ public class HistoryLine {
     protected String search;
 
     protected Instant date = Instant.now();
+
+    @OneToMany(mappedBy = "historyLine")
+    protected List<WebSite> webSites = new ArrayList<>();
 
 }
